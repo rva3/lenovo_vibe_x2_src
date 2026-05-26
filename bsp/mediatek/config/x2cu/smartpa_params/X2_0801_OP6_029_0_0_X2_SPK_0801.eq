@@ -1,0 +1,1 @@
+../../lenovo95_lwt_x2_cu/smartpa_params/X2_0801_OP6_029_0_0_X2_SPK_0801.eq

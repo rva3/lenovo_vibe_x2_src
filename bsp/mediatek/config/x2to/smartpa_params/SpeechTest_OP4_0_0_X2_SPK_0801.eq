@@ -1,0 +1,1 @@
+../../lenovo95_lwt_x2_kk/smartpa_params/SpeechTest_OP4_0_0_X2_SPK_0801.eq

@@ -1,0 +1,216 @@
+# MTK project .rc configure
+
+on init
+    mkdir /mnt/media_rw/usbotg 0700 media_rw media_rw
+    mkdir /storage/usbotg 0700 root root
+
+on early-init
+
+on fs
+    mount ext3 /dev/block/mmcblk0p2 /system
+    # Sten: Workaround for permission problem start
+    chmod 0777  /
+    # Sten: Workaround for permission problem end
+    symlink /system/data /data
+    chown system system /system/data
+    # CC: force 777 to workaround the permission problem
+    chmod 0777 /system/data/system
+
+on post-fs-data
+
+#
+# Connectivity related device nodes & configuration (begin)
+#
+
+#/dev/ttyMT1 for ext_mdinit
+    chmod 0660 /dev/ttyMT1
+    chown system system /dev/ttyMT1
+
+#/dev/ttyMT2 for Connectivity BT/FM/GPS usage
+    chmod 0660 /dev/ttyMT2
+    chown system system /dev/ttyMT2
+
+	insmod /system/lib/modules/mtk_wmt_detect.ko
+
+	# Create char device file for WMT, GPS, BT, FM, WIFI
+    mknod /dev/stpwmt c 190 0;
+    mknod /dev/stpgps c 191 0;
+    mknod /dev/stpbt  c 192 0;
+    mknod /dev/stpant c 197 0;
+
+    chmod 0660 /dev/stpwmt
+    chown system system /dev/stpwmt
+ 
+    mknod /dev/wmtWifi c 153 0
+    chmod 0660 /dev/wmtWifi
+    chown system system /dev/wmtWifi
+
+#Camera
+    chmod 0660 /dev/DW9718AF
+    chown system camera /dev/DW9718AF
+    chmod 0660 /dev/EEPROM_CAT24C16	
+    chown system camera /dev/EEPROM_CAT24C16
+    
+    chmod 0660 /dev/AD5820AF
+    chown system camera /dev/AD5820AF
+    
+    chmod 0660 /dev/DW9718AF
+    chown system camera /dev/DW9718AF
+# BT
+    chmod 0660 /dev/stpbt
+    chown bluetooth radio /dev/stpbt
+
+# GPS
+    chown gps gps /dev/stpgps
+    chown gps gps /sys/class/gpsdrv/gps/pwrctl
+    chown gps gps /sys/class/gpsdrv/gps/suspend
+    chown gps gps /sys/class/gpsdrv/gps/state
+    chown gps gps /sys/class/gpsdrv/gps/pwrsave
+    chown gps gps /sys/class/gpsdrv/gps/status
+    chmod 0660 /dev/stpgps
+    
+# ANT
+	chmod 0660 /dev/stpant
+	chown system /dev/stpant
+
+# WiFi
+    mkdir /data/misc/wifi 0770 wifi wifi
+    mkdir /data/misc/wifi/sockets 0770 wifi wifi
+    mkdir /data/misc/wpa_supplicant 0770 wifi wifi
+    chown wifi wifi /data/misc/wifi
+
+
+#lenovo-sw xuwen1 add 20140106 for slide_wakeup&&glove_mode begin
+    chown system system /sys/board_properties/tpd_suspend_status
+    chown system system /sys/board_properties/tpd_glove_status
+#lenovo-sw xuwen1 add 20140106 for slide_wakeup&&glove_mode end
+
+#lenovo-sw chailu1 add 20140707 for charger begin
+    chown system system /sys/devices/platform/battery/po_fmt
+    chown system system /sys/devices/platform/bq27531-user/fw
+#lenovo-sw chailu1 add 20140707 for charger end
+
+# sw wangyq13 add for CTS fail start 20140626
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/full_pm_cycle
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/full_pm_cycle
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/delay_ms
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/delay_ms
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/firmware_update_cmd
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/firmware_update_cmd
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/imagesize
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/imagesize
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/data
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/data
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/suspend
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/suspend
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/doreflash
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/doreflash
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/firmware_update_status
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/firmware_update_status
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/rmidev/open
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/rmidev/open
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/reset
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/reset
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/firmware_update_data
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/firmware_update_data
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/rmidev/release
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/rmidev/release
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/batch
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/batch
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/0dbutton
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/0dbutton
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/enable
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/enable
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/configarea
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/configarea
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/calibrator_cmd
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/calibrator_cmd
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/pcba_check
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/pcba_check
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/writeconfig
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/writeconfig
+chmod 0664  /sys/devices/platform/battery/po_fmt
+chown system system /sys/devices/platform/battery/po_fmt
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/flush
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/flush
+chmod 0664  /sys/devices/platform/bq27531-user/fw
+chown system system /sys/devices/platform/bq27531-user/fw
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/rmidev/data
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/rmidev/data
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/imagename
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/imagename
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/firmware_update_i2c
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/firmware_update_i2c
+chmod 0664  /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/readconfig
+chown system system /sys/devices/platform/mt-i2c.2/i2c-2/2-0038/input/input3/readconfig
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/mcu_mode
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/mcu_mode
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/powermode
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/powermode
+chmod 0664  /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/version
+chown system system /sys/devices/platform/mt-i2c.3/i2c-3/3-003a/input/input1/version
+# sw wangyq13 add for CTS fail end 20140626
+chmod 777 /system/bin/firmware_update
+#chown root root /system/bin/firmware_update
+#chmod 777 /system/bin/firmware_update_main
+#chown root root /system/bin/firmware_update_main
+#sw wangyq13 add for torch
+chmod 0664  /sys/class/leds/torch/brightness
+chown system system /sys/class/leds/torch/brightness
+
+#
+# Connectivity related device nodes & configuration (end)
+#
+
+on boot
+    # Refer to http://source.android.com/devices/tech/storage/index.html
+    # It said, "Starting in Android 4.4, multiple external storage devices are surfaced to developers through 
+    #           Context.getExternalFilesDirs(), Context.getExternalCacheDirs(), and Context.getObbDirs().
+    #           External storage devices surfaced through these APIs must be a semi-permanent part of the device (such as an SD card slot in a battery compartment).
+    #           Developers expect data stored in these locations to be available over long periods of time."
+    # Therefore, if the target has the SD card slot in a battery compartment, we need to specify SECONDARY_STORAGE (*** UN-Comment the following command ***)
+    # 
+    # export SECONDARY_STORAGE /storage/sdcard1
+
+service fuse_usbotg /system/bin/sdcard -u 1023 -g 1023 -w 1023 -d /mnt/media_rw/usbotg /storage/usbotg
+    class late_start
+    disabled
+
+#
+# Connectivity related services (Begin)
+#
+service wmt_loader  /system/bin/logwrapper /system/bin/wmt_loader
+	class core
+	user root
+	group root
+	oneshot
+
+service 66xx_launcher /system/bin/logwrapper /system/bin/6620_launcher -m 4 -p /system/etc/firmware/
+    user system
+    group system
+    class core
+
+service ext_mdinit /system/bin/ext_mdinit  /dev/ttyMT1
+    user system
+    group  ccci system radio shell
+    class core
+    oneshot
+
+#
+# Connectivity related services (End)
+#
+
+
+# cywee sensor hub firmware_update
+  #chmod 777 /system/bin/firmware_update
+service firmware_update  /system/bin/firmware_update /system/bin/firmware_update
+	class core
+	user root
+	group root
+	oneshot
+
+# Lenovo-sw yangyang19 20140521 add for writeconfig begin
+service writeconfig /system/bin/writeconfig
+   class main
+   user root
+# Lenovo-sw yangyang19 20140521 add for writeconfig end

@@ -1,0 +1,1 @@
+../../lenovo95_lwt_x2_cu/configs/mpeg4_hardware.mk

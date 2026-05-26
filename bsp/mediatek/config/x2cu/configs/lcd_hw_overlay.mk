@@ -1,0 +1,1 @@
+../../lenovo95_lwt_x2_cu/configs/lcd_hw_overlay.mk
